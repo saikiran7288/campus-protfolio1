@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  <h2>💛 Memories</h2>
+
+  <div class="nav-buttons">
+    <button onclick="goBack()">⬅ Back</button>
+    <a href="index.html">Home</a>
+  </div>
+</div>
+
+<h1 id="title" style="text-align:center;"></h1>
+
+<div class="memory-grid" id="gallery"></div>
+
+<button class="add-btn" onclick="addImage()">Add Photo</button>
+
+<script>
+
+function goBack(){
+  window.location.href = "index.html?from=gallery";
+}
+
+const params = new URLSearchParams(window.location.search);
+const year = params.get("year");
+
+const key = "gallery_" + year;
+let items = JSON.parse(localStorage.getItem(key)) || [];
+
+const titles = {
+  year1:"First Year Memories",
+  year2:"Second Year Memories",
+  year3:"Third Year Memories",
+  year4:"Fourth Year Memories",
+  friends:"Friends Memories"
+};
+
+document.getElementById("title").innerText = titles[year] || "Memories";
+
+function addImage(){
+  const input=document.createElement("input");
+  input.type="file";
+  input.accept="image/*";
+
+  input.onchange=function(){
+    const file=input.files[0];
+    if(!file) return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+      if(year==="friends"){
+        const name=prompt("Enter name:");
+        if(!name) return;
+        items.push({img:e.target.result,name:name});
+      } else {
+        items.push({img:e.target.result});
+      }
+
+      localStorage.setItem(key,JSON.stringify(items));
+      render();
+    };
+
+    reader.readAsDataURL(file);
+  };
+
+  input.click();
+}
+
+function deleteFriend(index){
+  if(!confirm("Delete this friend?")) return;
+  items.splice(index,1);
+  localStorage.setItem(key,JSON.stringify(items));
+  render();
+}
+
+function render(){
+  const grid=document.getElementById("gallery");
+  grid.innerHTML="";
+
+  items.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="memory-card";
+
+    const img=document.createElement("img");
+    img.src=item.img;
+    card.appendChild(img);
+
+    if(year==="friends"){
+      const name=document.createElement("p");
+      name.innerText=item.name;
+      name.style.textAlign="center";
+      name.style.background="#0f172a";
+      name.style.color="#facc15";
+      card.appendChild(name);
+
+      const del=document.createElement("button");
+      del.innerText="Delete";
+      del.onclick=()=>deleteFriend(index);
+      card.appendChild(del);
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+render();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nostalgia Moments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="intro">
+  <div class="intro-content">
+
+    <h1 class="college-title">St. Peter's Engineering College</h1><br>
+
+    <p class="intro-details">
+      Artificial Intelligence & Machine Learning (AIML)
+    </p>
+
+    <p class="intro-batch">
+      Batch: 2022 – 2026
+    </p>
+    <br><br>
+    <h2 class="highlight-text">Nostalgia Moments</h2>
+
+    <button class="explore-btn" onclick="enterSite()">
+      Let's Explore →
+    </button>
+
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-site" class="main">
+
+  <div class="main-hero">
+    <h1>Welcome to Your Memory Vault 📷</h1>
+    <p>Select a year to explore your journey</p>
+  </div>
+
+  <div class="card-container">
+
+    <a href="gallery.html?year=year1" class="year-card">
+      <h2>First Year</h2>
+      <p>Where everything began</p>
+    </a>
+
+    <a href="gallery.html?year=year2" class="year-card">
+      <h2>Second Year</h2>
+      <p>Growth & memories</p>
+    </a>
+
+    <a href="gallery.html?year=year3" class="year-card">
+      <h2>Third Year</h2>
+      <p>Best moments</p>
+    </a>
+
+    <a href="gallery.html?year=year4" class="year-card">
+      <h2>Fourth Year</h2>
+      <p>Final chapter</p>
+    </a>
+
+    <a href="gallery.html?year=friends" class="year-card">
+      <h2>Friends</h2>
+      <p>People who matter ❤️</p>
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+function enterSite(){
+  const intro = document.getElementById("intro");
+  const main = document.getElementById("main-site");
+
+  intro.style.opacity = "0";
+
+  setTimeout(() => {
+    intro.style.display = "none";
+    main.style.display = "flex";
+  }, 500);
+}
+
+/* SKIP INTRO WHEN COMING BACK */
+const params = new URLSearchParams(window.location.search);
+if (params.get("from") === "gallery") {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main-site").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
